@@ -919,8 +919,8 @@ computeExpr <- function(bs, pcs) {
             intercept <- bs$coefficients[[1]]
             coefficients <- as.vector(bs$coefficients[-1])
             for(j in seq(1, nrow(pcVals))) {
-                expr <- sum(coefficients * as.vector(pcVals[j, ]))
-                    + intercept
+                expr <- sum(coefficients * as.numeric(pcVals[j, ])) +
+                    intercept
                 exprVector[j] <- expr
             }
 
